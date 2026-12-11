@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#000000">
+<title>和弦查询 · 无限音乐</title><link rel="stylesheet" href="palette.css"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="stage.css"></head>
+<body><header class="top"><nav aria-label="主导航"><a href="index.html">无限音乐</a><a href="reference.html" aria-current="page">和弦查询</a></nav></header>
+<main class="reference"><h1 class="sr">和弦查询</h1>
+<section class="panel"><div class="panelHead"><h2>虚拟键盘</h2><div class="headActions"><button id="midi">连接 MIDI</button></div></div>
+<div class="queryTools"><label>调性主音<select id="tonic"></select></label><label>演奏音色<select id="instrument"></select></label>
+<label>键盘音区<select id="octave"><option value="36">C2 – C5</option><option value="48" selected>C3 – C6</option><option value="60">C4 – C7</option></select></label>
+<label>速度 BPM<input type="number" id="tempo" min="35" max="240" value="90"></label><label id="midiModeField" hidden>MIDI 输入<select id="midiMode"><option value="notes">识别音符</option><option value="pads">触发级数和弦</option></select></label></div>
+<div class="keysArea"><div class="keyboardScroll" tabindex="0" aria-label="钢琴键盘，可横向滚动"><div id="piano" role="group" aria-label="选择 3 到 6 个音"></div></div>
+<div class="selectionLine"><div><span class="caption">已选音</span> <b id="selectedNotes">—</b></div><button id="clearKeys">清空</button></div>
+<p class="hint">点选 3–6 个音即可听和弦并查看名称。再点同一琴键可取消。</p><p id="midiState" class="hint" role="status"></p></div></section>
+
+<section class="panel"><div class="panelHead"><h2>查询结果</h2><label class="method">查找方式<select id="lookupMethod"><option value="keyboard">键盘识别</option><option value="chord">按和弦类型</option><option value="mode">按调式级数</option><option value="dominant">属与挂留</option><option value="set">按音级集合</option></select></label></div>
+<div id="queryFilters" class="queryTools" hidden></div><div class="resultArea"><div class="resultHead"><div><h3 id="symbol">等待选音</h3><p id="quality"></p></div><label id="readingField" class="field" hidden>同音集合的其他解释<select id="readings"></select></label></div>
+<div id="resultMeta"></div><div class="buttonRow"><button id="block" class="primary" disabled>▶ 柱式和弦</button><button id="scale" disabled>▶ 音阶</button><button id="stop">■ 停止</button></div>
+<p id="queryStatus" class="hint" role="status"></p><div id="scoreView"></div></div></section>
+
+<details class="panel board" id="modeBoard"><summary>调式和弦表与级数演奏</summary><div class="boardInner">
+<div class="queryTools"><label>调式家族<select id="family"></select></label><label>和弦类别<select id="category"></select></label>
+<label>演奏调式<select id="activeMode"></select></label><label>定位到列<select id="jump"></select></label></div>
+<div id="pads" aria-label="按级数演奏和弦"></div><div class="padFoot"><span class="hint">按住琴键或 A S D F G H J 演奏，松开释音。</span><button id="restore">还原各级三和弦</button></div>
+<div class="laneNav"><span class="hint" id="boardSummary"></span><div><button aria-label="上一列" id="prev">‹</button><button aria-label="下一列" id="next">›</button></div></div>
+<div id="lanes" tabindex="0" aria-label="各调式的和弦与双谱，左右滚动换列"></div><p id="boardStatus" class="hint" role="status"></p></div></details>
+</main><script src="catalog.js"></script><script src="notation.js"></script><script src="audio.js"></script><script src="stage.js"></script><script src="app.js"></script><script src="offline.js"></script></body></html>

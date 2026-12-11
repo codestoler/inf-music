@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#000000">
+<title>无限音乐</title><link rel="stylesheet" href="palette.css"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="studio.css"></head>
+<body><header class="top"><nav aria-label="主导航"><a href="index.html" aria-current="page">无限音乐</a><a href="reference.html">和弦查询</a></nav></header>
+<main class="studio"><h1 class="sr">无限音乐</h1>
+<section id="arrangement" class="panel" aria-labelledby="sectionTitle"><div class="panelHead"><h2 id="sectionTitle">当前段落</h2><div class="readout"><span id="playState">待奏</span><span id="position"></span></div></div>
+<div class="arrContent"><div class="arrLeft"><div class="phraseBody"><div class="currentChord"><span class="caption">当前和弦</span><strong id="currentChord">—</strong><span id="duration"></span></div>
+<div class="phraseInfo"><div class="phraseName"><strong id="sectionRole"></strong><span id="scheme"></span></div>
+<div class="phraseDetails"><span>调性 <b id="keyName"></b></span><span>拍号 <b id="timeSig"></b></span><span>力度 <b id="dynamicMark"></b></span><span>每小节 <b id="barLength"></b></span><span>和声节奏 <b id="rhythmName"></b></span><span id="themeField" hidden>主题手法 <b id="themeName"></b></span></div></div></div>
+<div class="timelineRow"><span class="caption">进行走向</span><ol id="timeline" tabindex="0" aria-label="本句和弦与级数，最多显示十二个"></ol></div></div>
+<figure class="fifthsPanel"><figcaption title="按和弦根音排列。实线是刚发生的转移，虚线指向下一和弦。">五度圈</figcaption><svg id="fifths" viewBox="0 0 158 148" role="img" aria-label="五度圈上的和弦转移"></svg><span id="fifthsPath"></span></figure></div></section>
+
+<section id="playConsole" class="panel controls" aria-labelledby="transportTitle"><h2 id="transportTitle" class="sr">播放控制台</h2>
+<div class="transportDesk"><button id="run" class="primary" aria-pressed="false"><span id="runIcon" aria-hidden="true">▶</span><span id="runLabel">开始生成</span></button>
+<div class="phraseDepth" role="group" aria-label="乐句深度计">
+<button id="prevPhrase" type="button" aria-label="上一乐句" title="上一乐句">‹</button>
+<label title="从第 1 句计数。输入乐句编号并回车定位，刻度显示本句进度。"><svg viewBox="0 0 17 20" aria-hidden="true"><path d="M1 2v16M1 2h7M1 6h4M1 10h7M1 14h4M1 18h7" fill="none" stroke="currentColor"/><path id="depthNeedle" d="M9 2l7-2v4z" fill="currentColor"/></svg>
+<input id="phraseNumber" aria-label="当前乐句号" type="text" inputmode="numeric" enterkeyhint="go" autocomplete="off" value="1"><span>句</span></label>
+<button id="nextPhrase" type="button" aria-label="下一乐句" title="下一乐句">›</button></div></div>
+<label>生成模式<select id="streamMode"><option value="ensemble">多轨乐曲</option><option value="harmony">纯和声</option></select></label>
+<label>整体风格<select id="globalStyle"></select></label>
+<label id="bachWorkField" hidden>作品 / 乐章<select id="bachWork" title="可轮播全库，或从头循环所选圣咏或乐章"><option value="">全库轮播</option></select></label>
+<label><span id="tonicLabel">主音</span><select id="tonic" aria-labelledby="tonicLabel" title="自动采用风格默认主音或巴赫原调。播放中从新生成的乐句起换调。"><option value="">自动</option></select></label>
+<label>速度 BPM<input id="tempo" type="number" min="35" max="240" step="1" inputmode="numeric"></label>
+<label>配器方式<select id="orchestration"><option value="auto">根据风格</option><option value="custom">自定义</option></select></label>
+<label>整曲 risk<input id="globalRisk" type="number" min="0" max="1" step=".01" title="0 稳健 · 1 冒险，随新乐句生效"></label>
+<div class="seedField"><label for="seed">随机种子</label><div><input id="seed" type="text" inputmode="numeric" maxlength="10" pattern="[0-9]{1,10}" title="0 至 4294967295。换种子从头演奏"><button id="rollSeed" aria-label="生成新种子" title="换一颗种子，从头演奏">换</button></div></div>
+<div class="consoleLevels"><label>力度起伏 <output id="dynamicValue"></output><input id="dynamicDepth" aria-label="力度起伏" type="range" min="0" max="100" title="新乐句的渐强、渐弱幅度"></label>
+<label>网页音量 <output id="volumeLabel"></output><input id="masterVolume" type="range" min="0" max="100" aria-label="网页音量"></label></div></section>
+
+<section id="mixConsole" class="panel" aria-labelledby="mixerTitle"><div class="mixerHead"><div class="panelHead"><h2 id="mixerTitle">音轨控制台</h2><div class="headActions"><span id="mixStatus" role="status"></span><button id="libraryButton">音色库</button></div></div>
+<div class="mixGrid columnHeads" aria-hidden="true"><span>轨道</span><span>risk</span><span>演奏</span><span>角色</span><span>音色</span><span>演奏风格</span><span>相对音量</span><span>独奏</span></div>
+<figure class="spectrumPanel"><div class="scopeTitle"><figcaption title="横轴为对数频率，纵轴为 dBFS。短横线标记各频带峰值。">总输出频谱</figcaption><label>峰值保持 <input id="peakHold" aria-label="峰值保持时间" type="range" min="0" max="2" step=".1" value=".8"><output id="peakTime">0.8 s</output></label></div>
+<canvas id="spectrum" role="img" aria-label="总输出 20 Hz 至 20 kHz 对数频谱，短横线为近期峰值"></canvas></figure></div><div id="tracks"></div>
+<div class="mixFoot"><span id="mixNote">点击轨道编号可调节 risk、声像与试听。</span><span id="error" role="status"></span><button id="methodButton" aria-haspopup="dialog">编曲依据</button></div></section>
+</main>
+<dialog id="methodsDialog" aria-labelledby="methodTitle"><div class="dialogHead"><h2 id="methodTitle">编曲依据</h2><button class="close" aria-label="关闭">×</button></div>
+<div class="dialogBody methods">
+<section><h3>主题与曲式 <code>theme.js</code></h3><p>每轮先写一个两小节动机。引子预示开头，主题完整呈示，应答移位，展开把短片段逐次移高或移低，留白拉长时值，再现找回开头的节奏和轮廓。</p>
+<a href="https://viva.pressbooks.pub/openmusictheory/chapter/phrase-archetypes-unique-forms/" target="_blank" rel="noopener" lang="en">Open Music Theory · The Phrase, Archetypes, and Unique Forms</a></section>
+<section><h3>和声与声部连接 <code>harmony.js</code></h3><p>生成器以风格的典型进行为骨架，比较整句的声部移动与共同音。爵士句可用 Eø7 → A7 → Dm7 暂时引向 C 大调的二级。稀疏伴奏突出三音和七音。巴赫圣咏直接读取四声部谱面。</p>
+<a href="https://viva.pressbooks.pub/openmusictheory/chapter/ii-v-i/" target="_blank" rel="noopener" lang="en">Open Music Theory · ii–V–I</a>
+<a href="https://online.berklee.edu/takenote/basic-piano-voicing-techniques/" target="_blank" rel="noopener" lang="en">Berklee · Basic Piano Voicing Techniques</a>
+<a href="https://www.musanim.com/articles/Huron.ToneAndVoice.2001.pdf" target="_blank" rel="noopener" lang="en">David Huron · Tone and Voice</a></section>
+<section><h3>节奏与律动 <code>rhythms.js · drums.js</code></h3><p>每种风格有自己的骨干节奏。在放克、波萨诺瓦等风格里，鼓与贝司还共享一组尽量均匀分布的轻重音。爵士八分音符随速度加快而接近均分，完整三连音保留三等分。</p>
+<a href="https://cgm.cs.mcgill.ca/~godfried/publications/banff.pdf" target="_blank" rel="noopener" lang="en">Godfried Toussaint · The Euclidean Algorithm Generates Traditional Musical Rhythms</a>
+<a href="https://acoustics.org/pressroom/httpdocs/137th/friberg.html" target="_blank" rel="noopener" lang="en">Friberg &amp; Sundström · Jazz Drummers’ Swing Ratio in Relation to Tempo</a></section>
+<section><h3>旋律与对位 <code>melody.js</code></h3><p>主题给出目标轮廓，旋律再按和声、音区与上一个音选择落点。根据已演奏的音程寻找可能的续句。提高 risk 会扩大跳进、动机变形和弱拍张力的空间。第二旋律可延迟模仿主句，也可反向行进形成对位。</p>
+<a href="https://onlinelibrary.wiley.com/doi/10.1080/03640210701864089" target="_blank" rel="noopener" lang="en">David Temperley · A Probabilistic Model of Melody Perception</a></section>
+<section><h3>和声奏法 <code>accompaniment.js</code></h3><p>古典室内乐以阿尔贝蒂低音、交替八度和双手应答组织伴奏。原声民谣可采用吉格式三连分组，波萨诺瓦使用拇指低音与反拍。流行、放克与雷鬼各有自己的扫弦重音和留白。</p><p>和声轨换音色时会自动归入键盘、弦乐或管乐。弦乐再依音色分别采用吉他扫拨、竖琴轮拨、提琴运弓或拨奏。每句的实际奏法显示在当前段落。</p>
+<a href="https://openbooks.library.baylor.edu/pianobasics/chapter/accompaniment-styles-broken-chord-alberti-bass-and-waltz-bass/" target="_blank" rel="noopener">Baylor Piano Basics · 钢琴伴奏织体</a>
+<a href="https://philharmonia.co.uk/resources/instruments/harp/" target="_blank" rel="noopener">Philharmonia · 竖琴</a>
+<a href="https://www.ihchina.cn/project_details/12530/" target="_blank" rel="noopener">中国非物质文化遗产网 · 江南丝竹的加花变奏</a>
+<a href="https://www.irishtune.info/rhythm/" target="_blank" rel="noopener">Irish Traditional Music Tune Index · 舞曲节奏</a></section>
+<section><h3>配器与声部交接 <code>orchestration.js</code></h3><p>管乐在应答段接过主奏留下的空拍，弦乐可把共同音跨和弦延长。爵士贝司在弱拍用半音或全音引向下一个和弦的低音，包括下一句的首音。</p>
+<a href="https://www.gutenberg.org/cache/epub/33900/pg33900-images.html" target="_blank" rel="noopener" lang="en">Rimsky-Korsakov · Principles of Orchestration, II–III</a>
+<a href="https://www.chrisfitzgeraldmusic.com/wp-content/uploads/2014/11/Walking-Bass-Line-Theory-Basics-PDF-File.pdf" target="_blank" rel="noopener" lang="en">Chris Fitzgerald · Walking Bass Line Theory Basics</a></section>
+<section><h3>即兴续句与冒险程度</h3><p>整曲 risk 调整段落发展、进行选择与配器密度。各轨可独立控制自己的变奏幅度。旋律从本次演奏最近的音程中寻找相似上下文，以短句的上行或下行趋势决定下一步。使用相同种子和设置可从头重放。</p>
+<a href="https://www.francoispachet.fr/wp-content/uploads/2021/01/pachet-02f.pdf" target="_blank" rel="noopener">François Pachet · The Continuator</a>
+<a href="https://www.cs.hmc.edu/~keller/jazz/improvisor/ConstructiveMachineLearning.pdf" target="_blank" rel="noopener">Robert Keller · Impro-Visor 旋律轮廓与语法</a></section><section><h3>演奏力度与实音音区 <code>performance.js · registers.js</code></h3><p>相邻乐句共用力度曲线端点。弓弦和管乐长音有持续的运弓或气息变化，吉他上下扫按相反的弦序发声。「柔远」减少高频并加入短反射，「明亮」保留较清晰的起音。每轨先按演奏主音移调，再依乐器常用实音区和声部位置选择八度。</p>
+<a href="https://acoustics.org/pressroom/httpdocs/160th/carral.html" target="_blank" rel="noopener">Plucking the String · 拨弦位置与音色</a>
+<a href="https://pressbooks.macalester.digital/multimodalmusicianship/chapter/instrument-transpositions-ranges/" target="_blank" rel="noopener">Multimodal Musicianship · 实音与乐器音域</a></section>
+<p class="hint">以上文献提供写作原理。动机生成、概率权重、摇摆曲线和乐器进出规则由本站实现。</p>
+</div></dialog>
+<dialog id="libraryDialog"><div class="dialogHead"><h2>音色库</h2><button class="close" aria-label="关闭">×</button></div><div class="dialogBody"><h3>内置音色</h3><p>11 种乐器、2 套原声鼓组和 1 套 TR-808 电子鼓，解压即可播放。</p><h3>FluidR3Mono GM</h3><p>128 个通用 MIDI 乐器、32 个变体与 35 套打击乐预设。</p>
+<p id="bankStatus" role="status">按需下载，保存后可离线使用。</p>
+<div class="buttonRow"><button id="downloadBank" class="primary">下载完整库 · 14.6 MB</button><button id="importBank">导入 SF3</button><input type="file" accept=".sf3" id="bankFile" hidden></div>
+<h3>离线网页</h3><p id="offlineStatus" role="status"></p><p class="sourceLinks"><a href="https://github.com/codestoler/inf-music/releases/latest/download/inf-music-offline.zip">下载完整离线网页</a></p>
+<p class="sourceLinks"><a href="assets/音色授权.html" target="_blank" rel="noopener">音色来源与授权</a><a href="bach-credits.html" target="_blank" rel="noopener">巴赫圣咏来源</a></p></div></dialog>
+<dialog id="trackDialog"><div class="dialogHead"><h2 id="trackTitle">音轨设置</h2><button class="close" aria-label="关闭">×</button></div>
+<div class="dialogBody"><label class="field">查找音色<input id="soundFilter" type="search" placeholder="名称、乐器族或编号"></label><label class="field">音色<select id="inspectSound"></select></label>
+<p id="techniqueField" hidden>本句奏法　<b id="techniqueName"></b></p>
+<button id="previewSound">试听音色</button><label class="field">声像 <span id="panValue"></span><input type="range" id="pan" min="-100" max="100"></label>
+<label class="field">音轨 risk<input id="risk" type="number" min="0" max="1" step=".01" placeholder="继承整曲"></label><div class="buttonRow"><button id="inheritRisk">跟随整曲</button><small id="riskValue"></small></div>
+<label class="field">触音力度 <output id="touchValue"></output><input id="touch" type="range" min="0" max="100"></label>
+<label class="field" id="laneField">声部位置<select id="voiceLane"><option value="auto">随角色</option><option value="lead">主旋律</option><option value="high">高声部</option><option value="middle">中声部</option><option value="low">低声部</option></select><small id="rangeInfo"></small></label>
+<label class="field" id="guitarField">拨弦色彩<select id="guitarColor"><option value="auto">随乐句</option><option value="distant">柔远</option><option value="bright">明亮</option></select></label>
+<div id="melodyFields">
+<label class="field">旋律中心音区<select id="register"><option value="-1">和弦下方一组八度</option><option value="0">与和弦同音区</option><option value="1">和弦上方一组八度</option><option value="2">和弦上方两组八度</option></select></label></div><p id="previewStatus" role="status"></p></div></dialog>
+<script src="catalog.js"></script><script src="gm-presets.js"></script><script src="gm-library.js"></script><script src="audio.js"></script>
+<script src="random.js"></script><script src="harmony.js"></script><script src="bach-works.js"></script><script src="rhythms.js"></script><script src="theme.js"></script><script src="melody.js"></script><script src="drums.js"></script><script src="styles.js"></script><script src="registers.js"></script><script src="accompaniment.js"></script><script src="orchestration.js"></script><script src="performance.js"></script><script src="ensemble.js"></script><script src="phrase-timeline.js"></script><script src="monitors.js"></script><script src="studio.js"></script>
+<script src="offline.js"></script></body></html>

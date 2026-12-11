@@ -1,0 +1,17 @@
+:root {
+  --black: #000000;
+  --mid: #616161;
+  --light: #dedede;
+  --white: #ffffff;
+  color-scheme: light;
+  accent-color: var(--black);
+  scrollbar-color: var(--mid) var(--light);
+}
+::selection {
+  color: var(--white);
+  background: var(--black);
+}
+:focus-visible {
+  outline: 3px solid var(--mid);
+  outline-offset: 2px;
+}

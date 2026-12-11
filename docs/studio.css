@@ -1,0 +1,180 @@
+.studio{display:grid;gap:14px}
+#arrangement{max-height:33.333vh;max-height:33.333dvh;overflow:auto}
+.readout{gap:12px;font-variant-numeric:tabular-nums}.readout #playState{font-weight:bold}
+.phraseBody{display:grid;grid-template-columns:minmax(175px,.8fr) 3fr;align-items:stretch}
+.currentChord{display:grid;align-content:center;gap:1px;padding:12px 18px;border-right:1px solid var(--light)}
+.currentChord strong{font-size:clamp(28px,3.2vw,50px);letter-spacing:-.05em;line-height:1.08;overflow-wrap:anywhere}
+#duration{color:var(--mid);font-size:12px}
+.phraseInfo{min-width:0;padding:12px 20px;align-content:center;display:grid;gap:8px}
+.phraseName{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+#sectionRole{font-size:clamp(20px,2.25vw,32px);line-height:1.15}
+#scheme{font-size:clamp(13px,1.3vw,18px);color:var(--mid)}
+.phraseDetails{display:flex;flex-wrap:wrap;gap:5px 20px;font-size:12px;color:var(--mid)}.phraseDetails b{color:var(--black)}
+.timelineRow{display:flex;gap:12px;align-items:center;border-top:1px solid var(--light);padding:7px 12px;min-width:0}
+.timelineRow>.caption{white-space:nowrap}
+#timeline{display:flex;overflow-x:auto;gap:2px;padding:0;list-style:none;scrollbar-width:thin;min-width:0}
+#timeline li{display:grid;min-width:66px;padding:4px 11px;background:var(--light);white-space:nowrap}
+#timeline li[aria-current=step]{background:var(--black);color:var(--white)}
+#timeline li small{font-size:10px;color:inherit}#timeline li b{font-size:14px;line-height:1.2}
+.controls{display:grid;grid-template-columns:auto .9fr 1.35fr .7fr .65fr 1fr;align-items:end;gap:clamp(8px,1.6vw,22px);
+  max-height:16.666vh;max-height:16.666dvh;overflow:auto;padding:10px 14px}
+.controls label,.mixGrid label{display:grid;min-width:0}
+.controls label{gap:3px;font-size:12px;color:var(--mid)}
+.controls input,.controls select{font-size:14px;color:var(--black);width:100%}
+.controls #bachWorkField[hidden]{display:none}
+.controls #bachWork{min-width:0;text-overflow:ellipsis}
+@media(min-width:1051px){
+  #playConsole:has(#bachWorkField:not([hidden])){grid-template-columns:auto .85fr 1.25fr minmax(100px,1.65fr) .78fr .65fr .9fr .62fr 1.35fr 1fr}
+}
+#run{display:flex;align-items:center;justify-content:center;gap:8px;min-height:34px;padding-inline:17px;font-weight:bold;white-space:nowrap}
+#runIcon{font-family:monospace}
+.transportDesk{display:grid;align-content:end;gap:3px;min-width:0}
+.phraseDepth{display:flex;align-items:stretch;min-width:0;height:24px;border:var(--frame);color:var(--black)}
+.phraseDepth button{border:0;min-height:0;width:23px;flex:none;padding:0;font-size:17px;line-height:1}
+.controls .phraseDepth label{display:flex;align-items:center;justify-content:center;gap:2px;flex:1;border-inline:var(--frame);padding-inline:3px;cursor:text}
+.phraseDepth svg{width:13px;height:18px;flex:none}
+.controls #phraseNumber{width:5ch;min-width:0;padding:0;border:0;text-align:center;font:600 12px/1 var(--mono);font-variant-numeric:tabular-nums}
+.phraseDepth label span{font-size:10px}
+.phraseDepth:focus-within{outline:1px solid var(--mid);outline-offset:1px}
+#libraryButton{min-height:25px;padding:1px 10px}
+.mixGrid{display:grid;align-items:center;gap:clamp(6px,1.3vw,20px);grid-template-columns:80px 36px .86fr minmax(100px,1.6fr) minmax(99px,1.35fr) minmax(95px,1fr) 39px;padding:8px 14px}
+.columnHeads{background:var(--light);font-size:12px;color:var(--mid);padding-block:5px}
+.trackStrip{border-bottom:1px solid var(--light);min-height:51px}
+.stripId{display:flex;align-items:center;gap:6px}
+.stripId button{line-height:1;min-height:26px;min-width:29px;font-weight:bold}
+.stripId small{font-size:11px;white-space:nowrap}.trackStrip[data-state=演奏] .stripId small{color:var(--black);font-weight:bold}
+.mixGrid select{width:100%;text-overflow:ellipsis;padding-inline:5px}
+.enableBox{display:block;width:21px;height:21px;margin:0;appearance:none;border:1px solid var(--mid);background:var(--white);border-radius:0;cursor:pointer}
+.enableBox:checked{background:var(--black);border-color:var(--black)}.enableBox:checked::after{content:'✓';display:grid;place-content:center;color:var(--white);font:700 15px/19px monospace}
+.trackStrip .solo{font-weight:700;min-height:27px;padding:1px 6px}
+.vol{display:flex;gap:6px;align-items:center}.vol input{flex:1;width:50px}.vol output{font-size:12px;min-width:4ch;text-align:right}
+.mobileLabel{display:none}.mixFoot{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:5px;padding:7px 14px;font-size:12px;color:var(--mid)}
+#melodyFields{display:grid;gap:10px}
+@media(max-width:750px){
+ .mixGrid{grid-template-columns:62px 26px .85fr 1.2fr 1.08fr 82px 28px;gap:6px;padding-inline:8px}
+ .controls{gap:7px;padding:7px}.phraseBody{grid-template-columns:29% 1fr}
+}
+@media(max-width:600px){
+ .studio{gap:9px}.readout{font-size:10px;gap:5px}.currentChord,.phraseInfo{padding:8px 9px}
+ .phraseName{gap:4px 7px}.phraseInfo{gap:4px}.phraseDetails{gap:2px 8px;font-size:11px}
+ .timelineRow{padding:4px 6px;gap:6px}#timeline li{min-width:55px;padding:3px 6px}
+ .controls{grid-template-columns:1fr 1fr 1fr;gap:4px 7px;align-items:center;padding:5px 7px}
+ .controls label{font-size:10px;line-height:1.1;gap:0}.controls input,.controls select,#run{font-size:12px;min-height:27px;padding:2px}
+ .controls #run{align-self:end;height:27px}
+ .columnHeads{display:none}.trackStrip{grid-template-columns:62px 1fr 1.1fr;gap:6px 9px;padding:8px}
+ .stripId{grid-row:1;grid-column:1}.trackStrip .enabled{grid-row:2;grid-column:1;display:flex;align-items:center;gap:4px}
+ .trackRole{grid-row:1;grid-column:2}.trackSound{grid-row:1;grid-column:3}
+ .trackStyle{grid-row:2;grid-column:2}.vol{grid-row:2;grid-column:3;align-self:end}
+ .trackStrip .solo{grid-row:3;grid-column:1;min-height:23px;width:54px;font-size:11px}
+ .trackStrip select{font-size:12px;min-height:27px}.mobileLabel{display:inline;color:var(--mid);font-size:10px}
+ .mixFoot,.headActions{font-size:11px}.headActions{gap:4px}
+}
+@media(max-height:520px){.phraseBody,.timelineRow,.controls{font-size:12px}.currentChord,.phraseInfo,.controls{padding-block:4px}.currentChord strong{font-size:23px}.phraseInfo{gap:1px}.panelHead{min-height:24px}.panelHead h2{padding-block:2px}}
+
+.soloName{display:none}
+@media(max-width:600px){
+ .soloKey{display:none}.soloName{display:inline}
+ .trackStrip{grid-template-columns:55px 1fr 1.1fr;gap:5px 9px}
+ .trackStrip .solo{grid-row:3;grid-column:1}
+ .trackStrip .vol{grid-row:3;grid-column:2/-1;gap:8px}
+ .trackStrip .vol::before{content:'音量';font-size:10px;color:var(--mid)}
+ .trackStrip .trackStyle{grid-column:2/-1}
+}
+@media(max-height:520px) and (min-width:601px){
+ .phraseBody{grid-template-columns:minmax(150px,1fr) 3fr}
+ .currentChord{display:flex;align-items:center;gap:7px;padding:4px 8px}
+ .currentChord .caption{display:none}.phraseInfo{grid-template-columns:auto 1fr;align-items:center;padding:4px 8px;gap:9px}
+ .phraseName,.phraseDetails{gap:3px 7px}#sectionRole{font-size:17px}.timelineRow{padding-block:3px}#timeline li{padding-block:2px}
+}
+#trackDialog{inset:0 0 0 auto;margin:0;width:min(370px,100%);height:100dvh;max-height:100dvh}
+
+#methodButton{min-height:24px;padding:1px 8px;font-size:12px}
+.mixFoot #error:empty{display:none}
+#methodsDialog{width:min(590px,calc(100% - 20px))}
+.methods{gap:16px}.methods section{display:grid;gap:4px}
+.methods h3{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:4px 12px}
+.methods code{font-size:12px;color:var(--mid);font-weight:400}
+.methods a{width:fit-content;font-size:12px;overflow-wrap:anywhere}
+
+.controls .seedField{display:grid;gap:3px;min-width:0}.seedField>div{display:flex;min-width:0}.seedField input{min-width:0}.seedField button{padding-inline:5px}
+.controls label:has(#masterVolume){display:block}.controls #masterVolume{display:block;margin:0;height:32px}
+#melodyFields[hidden]{display:none}
+@media(min-width:1051px){.controls{grid-template-columns:auto 1fr 1.25fr .82fr .66fr 1fr .67fr 1.65fr 1fr;gap:8px}}
+@media(min-width:601px) and (max-width:1050px){.controls{grid-template-columns:repeat(5,minmax(0,1fr));gap:3px 8px;padding-block:5px}}
+@media(max-width:600px){.controls .seedField{gap:0}.controls #masterVolume{height:25px}.seedField button{min-height:25px}}
+
+.trackRisk input{width:100%;min-width:0}
+@media(min-width:601px){.mixGrid{grid-template-columns:64px minmax(46px,.52fr) 31px .85fr minmax(88px,1.55fr) minmax(90px,1.25fr) minmax(72px,1fr) 35px}}
+@media(max-width:600px){.trackStrip .trackRisk{grid-row:3;grid-column:2}.trackStrip .vol{grid-row:3;grid-column:3}.trackStrip .trackStyle{grid-column:2/-1}}
+
+.consoleLevels{display:grid;align-self:center;gap:2px;min-width:0}
+.controls .consoleLevels label{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:1px 5px;font-size:11px;white-space:nowrap}
+.controls .consoleLevels output{justify-self:end;font-variant-numeric:tabular-nums}
+.controls .consoleLevels input[type=range]{grid-column:1/-1;height:11px;min-height:11px;margin:0;padding:0}
+#laneField[hidden],#guitarField[hidden]{display:none}
+
+.arrContent{display:grid;grid-template-columns:minmax(0,1fr) clamp(134px,20%,215px)}
+.arrLeft{display:flex;flex-direction:column;min-width:0}
+.arrLeft .phraseBody{flex:1}
+.fifthsPanel{margin:0;border-left:1px solid var(--light);display:grid;grid-template-rows:auto minmax(0,1fr) auto;
+  justify-items:center;align-content:center;padding:3px 4px;min-width:0;line-height:1.15}
+.fifthsPanel figcaption,.scopeTitle figcaption{font-size:11px;font-weight:bold;letter-spacing:.08em}
+#fifths{display:block;width:100%;height:clamp(87px,15dvh,142px);align-self:center}
+#fifthsPath{font-size:11px;color:var(--mid);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#fifthsPath b{color:var(--black)}
+.mixerHead,.trackStrip{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:0;padding:0}
+.mixerHead{border-bottom:1px solid var(--black)}
+.mixerHead>.panelHead{grid-column:1;grid-row:1}.mixerHead>.columnHeads{grid-column:1;grid-row:2}
+.spectrumPanel{grid-column:2;grid-row:1/3;margin:0;background:var(--black);color:var(--white);min-width:0;padding:4px 6px 2px}
+.scopeTitle,.scopeTitle label{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.scopeTitle label,.scopeTitle output{font-size:10px}.scopeTitle output{min-width:5ch;text-align:right}
+.scopeTitle input[type=range]{width:clamp(30px,3.6vw,58px);height:15px}
+.scopeTitle input[type=range]::-webkit-slider-thumb{height:9px;width:6px;margin-top:-3px;background:var(--white)}
+.scopeTitle input[type=range]::-moz-range-thumb{height:9px;width:6px;background:var(--white)}
+#spectrum{display:block;width:100%;height:63px}
+.trackStrip{align-items:stretch}
+.rollPane{min-width:0;position:relative;border-left:1px solid var(--light)}
+.noteRoll{display:block;position:absolute;inset:0;width:100%;height:100%}
+.stripControls{min-width:0}
+@media(min-width:951px){
+  .stripControls,.mixerHead .columnHeads{grid-template-columns:55px minmax(42px,.6fr) 28px minmax(54px,.83fr) minmax(65px,1.35fr) minmax(65px,1.15fr) minmax(65px,1fr) 30px;gap:clamp(4px,.7vw,11px);padding-inline:8px}
+}
+@media(max-width:950px){
+  .mixerHead .columnHeads{display:none}.mixerHead>.panelHead{border-bottom:0}
+  .stripControls{grid-template-columns:minmax(0,.65fr) minmax(0,1fr) minmax(0,1fr);padding:6px 8px;gap:3px 7px}
+  .stripControls .mobileLabel{display:inline;color:var(--mid);font-size:10px}
+  .stripControls .stripId{grid-area:1/1}.stripControls .enabled{grid-area:2/1;display:flex;gap:4px;align-items:center}
+  .stripControls .trackRisk{grid-area:3/2}.stripControls .trackRole{grid-area:1/2}.stripControls .trackSound{grid-area:1/3}
+  .stripControls .trackStyle{grid-area:2/2/3/4}.stripControls .vol{grid-area:3/3}.stripControls .solo{grid-area:3/1}
+  .stripControls .trackRisk input,.stripControls select{min-height:25px;padding-block:1px}
+}
+@media(max-width:600px){
+  .arrContent{grid-template-columns:minmax(0,1fr) minmax(85px,29%)}
+  #playConsole,#playConsole:has(#bachWorkField:not([hidden])){grid-template-columns:repeat(12,minmax(0,1fr));gap:3px}
+  #playConsole{grid-template-areas:"run run run depth depth depth depth style style style style style" "mode mode mode tonic tonic tonic tempo tempo band band band band" "risk risk seed seed seed seed seed levels levels levels levels levels"}
+  #playConsole:has(#bachWorkField:not([hidden])){grid-template-areas:"run run run depth depth depth depth style style style style style" "mode mode mode work work work work tonic tonic tempo tempo tempo" "band band band risk risk seed seed seed seed levels levels levels"}
+  .transportDesk{display:contents}
+  #run{grid-area:run}.phraseDepth{grid-area:depth;align-self:end;height:27px}
+  .phraseDepth button{width:19px}.controls .phraseDepth label{padding-inline:1px}.phraseDepth svg{width:11px}
+  .controls label:has(#globalStyle){grid-area:style}.controls label:has(#streamMode){grid-area:mode}
+  #bachWorkField{grid-area:work}.controls label:has(#tonic){grid-area:tonic}.controls label:has(#tempo){grid-area:tempo}
+  .controls label:has(#orchestration){grid-area:band}.controls label:has(#globalRisk){grid-area:risk}.seedField{grid-area:seed}
+  .controls .consoleLevels{grid-area:levels;grid-template-columns:1fr 1fr;gap:4px}
+  .controls .consoleLevels label{display:block;font-size:9px;line-height:1.1}
+  .controls .consoleLevels output{display:block}
+  .controls .consoleLevels input[type=range]{width:100%;height:12px}
+  .arrLeft .phraseBody{display:block}
+  .arrLeft .currentChord{display:flex;align-items:baseline;gap:5px;border:0;padding:3px 7px;flex-wrap:wrap}
+  .arrLeft .currentChord strong{font-size:22px}.arrLeft .currentChord .caption{display:none}
+  .arrLeft .phraseInfo{padding:1px 7px 4px}.arrLeft .phraseDetails{font-size:10px}
+  .fifthsPanel{align-content:center}.fifthsPanel figcaption,#fifthsPath{font-size:10px}
+  .mixerHead{grid-template-columns:1fr}.spectrumPanel{grid-area:2/1;padding:3px 8px}
+  #spectrum{height:58px}
+  .stripControls{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 6px;padding:6px}
+  .stripControls .stripId{grid-area:1/1}.stripControls .enabled{grid-area:1/2}
+  .stripControls .trackRole{grid-area:2/1}.stripControls .trackSound{grid-area:2/2}
+  .stripControls .trackRisk{grid-area:3/1}.stripControls .trackStyle{grid-area:3/2}
+  .stripControls .solo{grid-area:4/1}.stripControls .vol{grid-area:4/2}
+  .stripControls .vol::before{content:none}.stripControls .vol input{min-width:16px}
+}
+@media(max-height:520px) and (min-width:601px){#fifths{height:72px}.fifthsPanel{padding-block:0}#fifthsPath{font-size:9px}}
