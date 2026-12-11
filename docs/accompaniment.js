@@ -25,6 +25,7 @@
     return ({guitar:'nylon',harp:'harp',picked:'nylon',pizz:'cello',bow:'cello',wind:'horn',keys:'piano'})[instrument(sound)];
   }
   const categories={
+    dream:'dream',
     chamber:'sonata',waltz:'waltz',ballade:'romantic',nocturne:'romantic',
     folk:'folk',country:'folk',jaychou:'mandopop',bossa:'latin',reggae:'offbeat',ambient:'space',film:'space',
     cool:'jazz',swing:'jazz',bebop:'jazz',blues:'blues',slowblues:'blues',funk:'pocket',memphis:'memphis',
@@ -33,12 +34,12 @@
   // Each pool is ordered from a characteristic opening to more mobile variations.
   // “grid” retains the selected style's original comping (including jazz guide tones).
   const pools={
-    keys:{pop:'grid widePiano popRipple',memphis:'grid',sonata:'albertiBass octaveBass sonataAnswer tripletPiano',
+    keys:{dream:'grid grid widePiano',pop:'grid widePiano popRipple',memphis:'grid',sonata:'albertiBass octaveBass sonataAnswer tripletPiano',
       romantic:'widePiano tripletPiano sonataAnswer',waltz:'waltzBass widePiano sonataAnswer',
       folk:'jigKeys silkOrnaments popRipple',mandopop:'grid silkOrnaments widePiano',latin:'grid tresilloKeys popRipple',jazz:'grid jazzComp',
       blues:'jazzComp tripletPiano grid',offbeat:'grid popRipple',pocket:'grid popRipple tresilloKeys',
       rock:'grid octaveBass popRipple',space:'widePiano grid'},
-    guitar:{pop:'popStrum fingerpick boomChick',memphis:'doubleChop muted16',sonata:'fingerpick jigPick',romantic:'fingerpick slowBrush',
+    guitar:{dream:'slowBrush fingerpick',pop:'popStrum fingerpick boomChick',memphis:'doubleChop muted16',sonata:'fingerpick jigPick',romantic:'fingerpick slowBrush',
       waltz:'boomChick slowBrush fingerpick',folk:'folkStrum jigPick boomChick fingerpick',mandopop:'fingerpick silkOrnaments popStrum',latin:'bossaPick tresilloStrum',
       offbeat:'skank doubleChop',jazz:'swingBrush fingerpick',blues:'shufflePick swingBrush',pocket:'muted16 doubleChop',
       rock:'rockStrum popStrum muted16',space:'slowBrush fingerpick'},
@@ -46,7 +47,7 @@
       romantic:'harpArch rolledHarp harpHands',space:'rolledHarp harpArch'},
     picked:{pop:'fingerpick harpHands',folk:'jigPick silkOrnaments fingerpick',mandopop:'silkOrnaments fingerpick',latin:'bossaPick harpHands'},
     pizz:{pop:'pizzBass pizzOff',folk:'pizzOff pizzBass',pocket:'pizzOff pizzBass'},
-    bow:{pop:'longBow bowPulse spiccato',memphis:'longBow bowPulse',sonata:'detache longBow tremolo',folk:'fiddleDance detache spiccato',
+    bow:{dream:'longBow',pop:'longBow bowPulse spiccato',memphis:'longBow bowPulse',sonata:'detache longBow tremolo',folk:'fiddleDance detache spiccato',
       latin:'bowPulse spiccato',waltz:'detache longBow fiddleDance',romantic:'longBow tremolo detache',
       rock:'bowPulse tremolo',pocket:'spiccato bowPulse',space:'longBow tremolo'},
     wind:{pop:'windChoir windReply hornHits',memphis:'windReply windChoir',sonata:'windRelay windChoir windReply',folk:'windDance windRelay',

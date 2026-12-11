@@ -7,6 +7,7 @@
     jazz:{name:'爵士',swing:.64,kicks:[[0],[0,2.5],[1.5,3]],snare:[],hand:[0,1,1.5,2,3,3.5],ghost:[.5,1.5,2.5,3],ride:true},
     swing:{name:'摇摆',swing:2/3,kicks:[[0,2],[0,2,3.5],[0,1.5,2]],snare:[],hand:[0,1,1.5,2,3,3.5],ghost:[.5,2.5,3],ride:true},
     blues:{name:'蓝调 Shuffle',swing:2/3,kicks:[[0,2],[0,1.5,2],[0,2,2.5]],snare:[1,3],hand:[0,.5,1,1.5,2,2.5,3,3.5],ghost:[.5,2.5]},
+    dream:{name:'三拍疏奏',swing:.50,kicks:[[0],[0,2.5]],snare:[2],hand:[0,1.5,2.5],ghost:[2.75],rim:true},
     hiphop:{name:'Hip-hop',swing:.57,kicks:[[0,.75,2.5],[0,1.75,2.75],[0,.5,2.25,3.75]],snare:[1,3],hand:[0,.5,1,1.5,2,2.5,3,3.5],ghost:[.75,2.75],late:.022},
     // 90 年代孟菲斯说唱的背景：https://doi.org/10.1080/03007766.2023.2282883
     // 原创双速网格：军鼓落在第三拍，句尾踩镲可在同一拍内改成三分或四分。
@@ -54,7 +55,7 @@
           if(kicks.every(k=>Math.abs(k-at)>=.49))hit(36,at,.56,.26);
         }
       }
-      const back=meter===3&&style.snare.length?[1]:style.snare;
+      const back=meter===3&&id!=='dream'&&style.snare.length?[1]:style.snare;
       for(const t of back)if(!pickup&&(!leave||t<meter-1))hit(style.rim||(sparse&&!memphis)?37:38,t,.79,.38,style.late||.006);
       for(const t of style.hand){
         if((sparse&&t%1!==0)||((fill||hatRoll||leave)&&t>=meter-1))continue;

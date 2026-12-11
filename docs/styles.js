@@ -36,6 +36,7 @@
   add('nocturne','夜曲','A',64,'lament classical jazz','arp ballad triplet','nocturne','chamber','nocturne');
   add('waltz','圆舞曲','D',132,'classical doowop axis','waltz waltzArp waltzLift','waltz','chamber','waltz',3);
   add('minimal','极简主义','C',102,'dorian axis classical','arp alberti drive','minimal','chamber','minimal');
+  add('dream','梦幻','D',78,'dreamPedal plagalSong','dreamSway dreamRipple cloud','dreamLine','dream','dream',3);
   add('ambient','氛围','D',56,'dorian lament axis','block cloud ballad','ambient','chamber','ambient');
   add('film','电影配乐','D',80,'lament classical dorian','cloud arp triplet','nocturne','chamber','film');
 

@@ -11,6 +11,8 @@
   // Offsets and gates are quarter-note beats. A pattern repeats on the shared
   // bar line, even if a chord changes in the middle of the bar.
   const grooves = {
+    dreamSway:['低音与两次轻和弦',[[0,'bass',2.85,.77],[1,'upper',1.08,.64],[2,'upper',.87,.53]]],
+    dreamRipple:['三连琶音与跨拍长音',[[0,'bass',2.8,.74],[1/3,'middle',.56,.55],[2/3,'upper',.74,.57],[1,'top',1.84,.68],[1+2/3,'middle',.63,.54],[2+1/3,'upper',.61,.56]]],
     memphisStab:['半速暗拍短击',[[0,'shell',.76,.81],[1.75,'upper',.24,.63],[3.5,'top',.32,.58]]],
     memphisEcho:['延音与弱拍回声',[[0,'all',1.68,.77],[2.75,'middle',.43,.62],[3.5,'upper',.24,.55]]],
     pianoHook:['钢琴弱起回勾',[[0,'bass',1.35,.82],[.5,'middle',.54,.62],[1.5,'upper',.86,.75],[2,'bass',1.25,.78],[2.75,'middle',.49,.62],[3.5,'top',.48,.71]]],

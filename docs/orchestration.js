@@ -25,6 +25,7 @@
   // Slots are harmony, lead, answering voice, strings, winds, bass and drums.
   // Parenthesized desks are available to the mixer but start muted.
   const bands = {
+    dream:'piano clean (harp) strings (flute) fingerBass jazzkit',
     memphis:'piano musicbox (keys) (pad) (mutedBrass) synthbass tr808',
     mandopop:'piano nylon flute strings (clarinet) fingerBass rockkit',
     mandosoul:'muted rhodes tenor (strings) mutedBrass fingerBass jazzkit',
@@ -72,6 +73,7 @@
   const bassPatterns={
     jazz:[0,1,2,3], swing:[0,1,2,3], blues:[0,1+2/3,2,3], bossa:[0,1.5,2,3.5],
     funk:[0,.75,2,2.75,3.5], soul:[0,1.5,2,3.5], hiphop:[0,1.75,2.5],
+    dream:[0],
     memphis:[0,1.75,3.25],reggae:[0,.75,2,3.5], rock:[0,1.5,2,2.5,3], country:[0,2], chamber:[0,2]
   };
   const bassVariations={

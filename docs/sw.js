@@ -2,7 +2,7 @@
 
 const base = self.registration.scope;
 const prefix = 'inf-music:' + base + ':';
-const cacheName = prefix + 'c97e22dd608778c1fcca8cd2';
+const cacheName = prefix + '56b291f36cc674a8a227985a';
 const urls = new Set(["accompaniment.js", "app.js", "assets/FluidR3-COPYING.txt", "assets/FluidR3Mono/FluidR3MonoChangeLog.txt", "assets/FluidR3Mono/FluidR3Mono_License.md", "assets/FluidR3Mono/fflate-LICENSE.txt", "assets/FluidR3Mono/spessasynth_core-LICENSE.txt", "assets/FluidR3Mono/stb-vorbis-LICENSE.txt", "assets/FluidR3Mono/synth.js", "assets/acoustic_bass.js", "assets/acoustic_grand_piano.js", "assets/acoustic_guitar_nylon.js", "assets/acoustic_guitar_steel.js", "assets/cello.js", "assets/clarinet.js", "assets/french_horn.js", "assets/jazzkit.js", "assets/music_box.js", "assets/orchestral_harp.js", "assets/rockkit.js", "assets/synth_bass_1.js", "assets/tr808.js", "assets/violin.js", "assets/音色授权.html", "audio.js", "bach-credits.html", "bach-works.js", "catalog.js", "drums.js", "ensemble.js", "gm-library.js", "gm-presets.js", "harmony.js", "index.html", "melody.js", "monitors.js", "notation.js", "offline.js", "orchestration.js", "palette.css", "performance.js", "phrase-timeline.js", "random.js", "reference.html", "registers.js", "rhythms.js", "stage.css", "stage.html", "stage.js", "studio.css", "studio.js", "study.html", "style.css", "styles.js", "theme.js"].map(path => new URL(path, base).href));
 
 self.addEventListener('install', event => {

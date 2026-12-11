@@ -25,6 +25,9 @@
     {id:"plagalSong",name:"下属延展与慢歌回落",formula:"I → I⁶ → IV → iv 或 V → I",source:classicalSource,
       explanation:"主和弦延长后抬高低音。下属和弦可借用同主音小调的色彩，再回到主音。",
       variants:variants([["plagal","小下属回落"],["suspend","挂留后解决"]])},
+    {id:"dreamPedal",name:"主音踏板与借用和弦",formula:"Imaj9 → IVmaj7/I → ♭VIIadd9 → iv/I 或 I6/9",source:modalSource,
+      explanation:"前两小节保留主音低音；降七级把色彩推远，再从小下属悬回主音，或落在六九和弦。",
+      variants:variants([["hover","小下属悬停"],["settle","回到六九和弦"]])},
     {id:"memphisLoop",name:"孟菲斯小调短循环",formula:"i → ♭VI 或 ♭II，两小节回环",source:modalSource,
       explanation:"小主和弦占据大半个循环，句尾短暂移向降六级或降二级。相同的两小节重复一次，给鼓与铃音留下应答空间。",
       variants:variants([["sixth","降六级回落"],["neighbor","半音邻接"]])},
@@ -93,6 +96,12 @@
     }
 
     switch(style) {
+      case "dreamPedal":
+        emit(1,chance(.4)?"maj7":"maj9");
+        emit(4,"maj7",4,{inv:2,label:"IVmaj7/I"});
+        emit(7,chance(.4)?"":"add9",4,{flat:true});
+        if(variant==="hover")emit(4,"m",4,{inv:2,label:"iv/I"});else emit(1,"6/9");
+        break;
       case "memphisLoop": {
         const rootQuality=chance(.35)?"m7":"m",neighbor=variant==="neighbor"?2:6;
         const color=chance(.3)?"add9":"",hold=chance(.4)?7:6;
